@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "node16", // Cambiar a node16 o nodenext
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "extends": "expo/tsconfig.base",
+  "include": [
+    "src/**/*",
+    "node_modules/@react-navigation/**/*"
+  ]
+}
