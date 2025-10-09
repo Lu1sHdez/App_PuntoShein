@@ -6,6 +6,7 @@ export const colors = {
   primary: "#2563EB",
   white: "#E1F5FE",
   grayLight: "#F2F2F2",
+  suave:"#B3B3BA",
   graySoft: "#E0E0E0",
   grayDark: "#828282",
   black: "#000000",

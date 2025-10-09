@@ -1,88 +1,165 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Dimensions, Alert } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../types/navigation';
-import { colors, fontSizes } from '../../constants/theme';
-import { styles } from '../../styles/login.styles';
-import CustomButton from '../../components/Button';
-import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from "react";
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  Image, 
+  Alert, 
+  ActivityIndicator 
+} from "react-native";
+import {Ionicons}  from "@expo/vector-icons";
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { styles } from "../../styles/login.styles";
+import { API_URL } from "../../constants/config";
 
-type LoginScreenNavigationProp = StackNavigationProp<RootStackParamList, 'Dashboard'>;
+export default function Login({ navigation }: any) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [mostrarContra, setMostrarContra] = useState(false);
 
-export default function Login() {
-  const navigation = useNavigation<LoginScreenNavigationProp>();
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert("Error", "Por favor ingresa tu correo y contraseña");
+      return;
+    }
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+    setLoading(true);
 
-  const handlePress = () => {
-    navigation.navigate('Dashboard');
-  };
+    try {
+      const response = await axios.post(`${API_URL}/api/app/autenticacion/login`, {
+        correo: email,
+        password,
+      });
 
-  const handleEmailChange = (text: string) => {
-    setEmail(text);
-    validateButtonState(text, password);
-  };
+      const { usuario, token } = response.data;
+      await AsyncStorage.setItem("userToken", token);
 
-  const handlePasswordChange = (text: string) => {
-    setPassword(text);
-    validateButtonState(email, text);
-  };
+      Alert.alert(
+        "Inicio de sesión exitoso",
+        `Bienvenido ${usuario.nombre_usuario} (${usuario.rol})`,
+        [
+          {
+            text: "Continuar",
+            onPress: () =>
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Dashboard" }],
+              }),
+          },
+        ]
+      );
+    } catch (error: any) {
+      const mensaje = error.response?.data?.mensaje || "Credenciales incorrectas";
+      Alert.alert("Error de inicio de sesión", mensaje);
 
-  const validateButtonState = (email: string, password: string) => {
-    const isValidEmail = /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(email);
-    const isValidPassword = password.length > 0;
-    setIsButtonDisabled(!(isValidEmail && isValidPassword));
+      if (mensaje !== "Credenciales inválidas.") {
+        console.log("Error real del servidor:", error.response?.data || error.message);
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <View style={styles.container}>
-      <Image source={require('../../assets/logo.png')} style={styles.logo} />
-      <Text style={styles.title}>Iniciar sesión</Text>
-      <View style={styles.inputContainer}>
-        <Text style={styles.subtitle}>¡Hola! Nos alegra verte de nuevo.</Text>
-      </View>
+      {/* LOGO */}
+      <Image 
+        source={require("../../assets/logo.png")} 
+        style={styles.logo} 
+        resizeMode="contain"
+      />
 
+      {/* TÍTULO */}
+      <Text style={styles.title}>Iniciar sesión</Text>
+
+      <View style={{ width: '100%', alignItems: 'flex-start' }}>
+        {/* SUBTÍTULO */}
+        <Text style={styles.subtitleText}>
+          ¡Hola! nos alegra verte de nuevo
+        </Text>
+      </View>
+        
+
+      {/* CORREO */}
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>Correo Electrónico</Text>
+        <Text style={styles.inputLabel}>Correo electrónico</Text>
         <TextInput
-          style={styles.input}
-          placeholder="ejemplo@correo.com"
-          placeholderTextColor={colors.placeholder}
+          placeholder="Ingresa tu correo"
           value={email}
-          onChangeText={handleEmailChange}
-          keyboardType="email-address"
+          onChangeText={setEmail}
           autoCapitalize="none"
+          keyboardType="email-address"
+          style={styles.input}
+          placeholderTextColor={"#828282"}
         />
       </View>
 
-      <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>Contraseña</Text>
-        <View style={styles.passwordContainer}>
+      <View style={styles.passwordContainer}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.inputLabel}>Contraseña</Text>
           <TextInput
-            style={styles.input}
-            placeholder="********"
-            placeholderTextColor={colors.placeholder}
+            placeholder="Ingresa tu contraseña"
             value={password}
-            onChangeText={handlePasswordChange}
-            secureTextEntry={!showPassword}
+            onChangeText={setPassword}
+            style={styles.input}
+            placeholderTextColor="#828282"
+            secureTextEntry={!mostrarContra}
           />
-          <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIconContainer}>
-            <Ionicons 
-              name={showPassword ? 'eye-off' : 'eye'}
-              size={24}
-              color={colors.textPrimary}
-            />
-          </TouchableOpacity>
         </View>
+
+        {/* ICONO OJITO */}
+        <TouchableOpacity
+          onPress={() => setMostrarContra(!mostrarContra)}
+          style={styles.eyeIconContainer}
+        >
+          <Ionicons
+            name={mostrarContra ? "eye-off-outline" : "eye-outline"}
+            size={30}
+            color={mostrarContra ? "#4F4F4F" : "#4F4F4F"}
+          />
+        </TouchableOpacity>
+
       </View>
 
-      <CustomButton title="Iniciar sesión" onPress={handlePress} />
 
-      <Text style={styles.footerText}>Punto Shein – Tu control en un solo lugar</Text>
+      {/* BOTÓN O CARGA */}
+      {loading ? (
+        <View style={{ alignItems: "center", marginTop: 10 }}>
+          <ActivityIndicator size="large" color="#4F4F4F" />
+          <Text style={{ marginTop: 10, color: "#4F4F4F" }}>Cargando...</Text>
+        </View>
+      ) : (
+        <TouchableOpacity 
+          style={{
+            backgroundColor: "#2563EB",
+            paddingVertical: 14,
+            borderRadius: 8,
+            width: "100%",
+            marginTop: 10,
+          }} 
+          onPress={handleLogin}
+        >
+          <Text 
+            style={{
+              color: "#fff",
+              textAlign: "center",
+              fontFamily: "Poppins_600SemiBold",
+              fontSize: 20,
+              textTransform: 'uppercase',
+            }}
+          >
+            Iniciar sesión
+          </Text>
+        </TouchableOpacity>
+      )}
+
+      {/* PIE DE PÁGINA */}
+      <Text style={styles.footerText}>
+        © 2025 Punto shein - Tu control en un solo lugar
+      </Text>
     </View>
   );
 }
