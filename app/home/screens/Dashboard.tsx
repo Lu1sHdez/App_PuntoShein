@@ -1,7 +1,8 @@
+// frontend/app/home/screens/Dashboard.tsx
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fontSizes } from '../../../constants/theme';
+import { colors } from '../../../constants/theme';
 import { styles } from '../../../styles/dashboard.styles';
 
 const data = [
@@ -11,11 +12,12 @@ const data = [
   { id: '4', title: 'Entregados', value: 12, icon: 'checkmark-done', color: '#4C7A34' },
 ];
 
-const Dashboard = () => {
+const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
   return (
     <View style={styles.container}>
+      {/* === AppBar === */}
       <View style={styles.appBar}>
-        <TouchableOpacity style={styles.menuButton}>
+        <TouchableOpacity style={styles.menuButton} onPress={toggleDrawer}>
           <Ionicons name="menu" size={30} color={colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.title}>Inicio</Text>

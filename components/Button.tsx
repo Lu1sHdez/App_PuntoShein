@@ -1,35 +1,35 @@
 // src/components/Button.tsx
 import React, { useState } from 'react';
 import { TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
-import { colors, fontSizes } from '../constants/theme'; // Importamos colores y fuentes
+import { colors, fontSizes } from '../constants/theme'; 
 
-const { width } = Dimensions.get('window'); // Obtener el ancho de la pantalla
+const { width } = Dimensions.get('window'); 
 
 interface CustomButtonProps {
-  title: string; // Texto del botón
-  onPress: () => void; // Función a ejecutar cuando se presiona el botón
-  style?: object; // Estilos adicionales
-  backgroundColor?: string; // Prop para color de fondo personalizado
-  disabled?: boolean; // Prop para deshabilitar el botón
+  title: string; 
+  onPress: () => void; 
+  style?: object; 
+  backgroundColor?: string; 
+  disabled?: boolean; 
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
   title,
   onPress,
   style,
-  backgroundColor = colors.primary, // Si no se pasa, usa el color predeterminado
+  backgroundColor = colors.primary, 
   disabled = false,
 }) => {
   const [pressed, setPressed] = useState(false);
 
   return (
     <TouchableOpacity
-      style={[styles.button, style, { backgroundColor: disabled ? colors.graySoft : backgroundColor }]} // Usamos el color de fondo dinámico
-      onPressIn={() => setPressed(true)} // Cuando se presiona
-      onPressOut={() => setPressed(false)} // Cuando se deja de presionar
+      style={[styles.button, style, { backgroundColor: disabled ? colors.graySoft : backgroundColor }]}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)} 
       onPress={onPress}
-      activeOpacity={0.7} // Ajustamos la opacidad al presionar para hacerlo menos oscuro
-      disabled={disabled} // Deshabilitar el botón si es necesario
+      activeOpacity={0.7}
+      disabled={disabled}
     >
       <Text style={styles.buttonText}>{title}</Text>
     </TouchableOpacity>
@@ -39,17 +39,17 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 const styles = StyleSheet.create({
   button: {
     paddingVertical: 14,
-    paddingHorizontal: width * 0.08, // Usamos el 8% del ancho de la pantalla para el espaciado horizontal
+    paddingHorizontal: width * 0.08,
     borderRadius: 12,
-    width: '100%', // El botón ocupa todo el ancho disponible
+    width: '100%', 
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 15, // Espacio adicional hacia abajo
+    marginTop: 15, 
   },
   buttonText: {
     color: colors.white,
     fontFamily: 'Poppins_500Medium',
-    fontSize: fontSizes.txtBoton, // Usamos el tamaño de texto del botón responsivo
+    fontSize: fontSizes.txtBoton, 
     textAlign: 'center',
     textTransform: 'uppercase',
   },
