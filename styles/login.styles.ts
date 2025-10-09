@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   logo: {
-    width: width * 0.3, 
-    height: width * 0.3, 
+    width: width * 0.4, 
+    height: width * 0.4, 
     marginBottom: spacing.md,
     marginTop:-100
   },
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     color: colors.textPrimary,
     marginBottom: spacing.sm,
   },
-  subtitle: {
+  subtitleText: {
     textAlign: 'left',
     fontFamily: 'Poppins_400Regular',
     maxWidth: width * 0.9,
@@ -65,9 +65,11 @@ export const styles = StyleSheet.create({
   },
   eyeIconContainer: {
     position: 'absolute',
-    right: 10,
-    top: '50%', 
-    transform: [{ translateY: -20 }],
+    right: width * 0.05, 
+    top: '60%',
+    transform: [{ translateY: -12 }],
+    zIndex: 2,
+    padding: 2, 
   },
   footerText: {
     fontFamily: 'Poppins_300Light',
