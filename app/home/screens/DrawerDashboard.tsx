@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { menuStyles } from "../../../styles/menu.styles";
+import { menuStyles, iconSize } from "../../../styles/menu.styles";
+import { colors } from "../../../constants/theme";
+
 import {
   View,
   Text,
@@ -9,7 +11,7 @@ import {
   Alert,
   ActivityIndicator,
   Image,
-  TouchableWithoutFeedback
+  TouchableWithoutFeedback,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Dashboard from "./Dashboard";
@@ -19,17 +21,18 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { API_URL } from "../../../constants/config";
 
 const { width } = Dimensions.get("window");
+const drawerWidth = width * 0.72;
 
 const DrawerDashboard = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [animation] = useState(new Animated.Value(-width * 0.7));
+  const [animation] = useState(new Animated.Value(-drawerWidth));
   const [loading, setLoading] = useState(false);
-  const [activeItem, setActiveItem] = useState("Inicio"); 
+  const [activeItem, setActiveItem] = useState("Inicio");
   const navigation = useNavigation();
 
   const toggleDrawer = () => {
     Animated.timing(animation, {
-      toValue: isOpen ? -width * 0.7 : 0,
+      toValue: isOpen ? -drawerWidth : 0,
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -39,7 +42,6 @@ const DrawerDashboard = () => {
   const handleSelect = (item: string) => {
     setActiveItem(item);
     toggleDrawer();
-    
   };
 
   const handleLogout = async () => {
@@ -71,10 +73,8 @@ const DrawerDashboard = () => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>
-        <Dashboard toggleDrawer={toggleDrawer} />
-      </View>
+    <View style={{ flex: 1, backgroundColor: colors.white  }}>
+      <Dashboard toggleDrawer={toggleDrawer} />
 
       {isOpen && (
         <TouchableWithoutFeedback onPress={toggleDrawer}>
@@ -91,29 +91,29 @@ const DrawerDashboard = () => {
         {/* ENCABEZADO */}
         <View style={menuStyles.header}>
           <TouchableOpacity onPress={toggleDrawer} style={menuStyles.closeButton}>
-            <Ionicons name="close" size={40} color="#333" />
+            <Ionicons name="close" size={iconSize} color="#333" />
           </TouchableOpacity>
 
           <Image
-            source={require("../../../assets/user.png")} 
+            source={require("../../../assets/user.png")}
             style={menuStyles.avatar}
+            resizeMode="cover"
           />
           <Text style={menuStyles.userRole}>Administrador</Text>
           <Text style={menuStyles.userName}>Yucels Anai</Text>
           <Text style={menuStyles.userEmail}>yucels.anai@gmail.com</Text>
-          
         </View>
 
         {/* LISTA DE OPCIONES */}
         <View style={menuStyles.drawerContent}>
           {[
-            { name: "Inicio", icon: "home-outline", activeIcon: "home"},
+            { name: "Inicio", icon: "home-outline", activeIcon: "home" },
             { name: "Pedidos", icon: "bag-handle-outline", activeIcon: "bag-handle" },
             { name: "Clientes", icon: "people-outline", activeIcon: "people" },
             { name: "Inventario", icon: "cube-outline", activeIcon: "cube" },
             { name: "Reportes", icon: "bar-chart-outline", activeIcon: "bar-chart" },
-            { name: "Configuración", icon: "settings-outline",  activeIcon: "settings" },
-            { name: "Ayuda", icon: "help-circle-outline", activeIcon: "help-circle"  },
+            { name: "Configuración", icon: "settings-outline", activeIcon: "settings" },
+            { name: "Ayuda", icon: "help-circle-outline", activeIcon: "help-circle" },
           ].map((item) => (
             <TouchableOpacity
               key={item.name}
@@ -124,9 +124,8 @@ const DrawerDashboard = () => {
               onPress={() => handleSelect(item.name)}
             >
               <Ionicons
-
                 name={(activeItem === item.name ? item.activeIcon : item.icon) as any}
-                size={22}
+                size={iconSize}
                 color={activeItem === item.name ? "#2563EB" : "#828282"}
               />
               <Text
@@ -152,7 +151,7 @@ const DrawerDashboard = () => {
               <ActivityIndicator size="small" color="#E61610" />
             ) : (
               <>
-                <Ionicons name="log-out-outline" size={22} color="#E61610" />
+                <Ionicons name="log-out-outline" size={iconSize} color="#E61610" />
                 <Text style={[menuStyles.drawerText, { color: "#E61610" }]}>
                   Cerrar sesión
                 </Text>

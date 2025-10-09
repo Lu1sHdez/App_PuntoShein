@@ -1,4 +1,3 @@
-// frontend/app/home/screens/Dashboard.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -20,7 +19,11 @@ const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
         <TouchableOpacity style={styles.menuButton} onPress={toggleDrawer}>
           <Ionicons name="menu" size={30} color={colors.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.title}>Inicio</Text>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>Inicio</Text>
+        </View>
+        {/* Este View vacío sirve para equilibrar visualmente el espacio a la derecha */}
+        <View style={{ width: 30 }} />
       </View>
 
       <FlatList
