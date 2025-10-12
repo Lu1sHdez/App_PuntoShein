@@ -1,57 +1,72 @@
-// src/components/Button.tsx
-import React, { useState } from 'react';
-import { TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
-import { colors, fontSizes } from '../constants/theme'; 
+import React from "react";
+import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from "react-native";
+import { colors, fonts, fontSizes, spacing } from "../constants/theme";
 
-const { width } = Dimensions.get('window'); 
-
-interface CustomButtonProps {
-  title: string; 
-  onPress: () => void; 
-  style?: object; 
-  backgroundColor?: string; 
-  disabled?: boolean; 
+interface Props {
+  title: string;
+  onPress: () => void;
+  variant?: "primary" | "secondary" | "outline";
+  disabled?: boolean;
+  style?: ViewStyle;
+  textStyle?: TextStyle;
 }
 
-const CustomButton: React.FC<CustomButtonProps> = ({
+const CustomButton: React.FC<Props> = ({
   title,
   onPress,
-  style,
-  backgroundColor = colors.primary, 
+  variant = "primary",
   disabled = false,
+  style,
+  textStyle,
 }) => {
-  const [pressed, setPressed] = useState(false);
+  const backgroundColor =
+    variant === "primary"
+      ? colors.primary
+      : variant === "secondary"
+      ? colors.graySoft
+      : "transparent";
+
+  const borderColor =
+    variant === "outline" ? colors.primary : "transparent";
+
+  const textColor =
+    variant === "secondary" ? colors.textPrimary : colors.white;
 
   return (
     <TouchableOpacity
-      style={[styles.button, style, { backgroundColor: disabled ? colors.graySoft : backgroundColor }]}
-      onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)} 
+      style={[
+        styles.button,
+        {
+          backgroundColor: disabled ? colors.graySoft : backgroundColor,
+          borderColor,
+          borderWidth: variant === "outline" ? 1.5 : 0,
+        },
+        style,
+      ]}
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.8}
       disabled={disabled}
     >
-      <Text style={styles.buttonText}>{title}</Text>
+      <Text style={[styles.text, { color: textColor }, textStyle]}>
+        {title}
+      </Text>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   button: {
-    paddingVertical: 14,
-    paddingHorizontal: width * 0.08,
+    width: "100%",
+    paddingVertical: spacing.md,
     borderRadius: 12,
-    width: '100%', 
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 15, 
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: spacing.sm,
   },
-  buttonText: {
-    color: colors.white,
-    fontFamily: 'Poppins_500Medium',
-    fontSize: fontSizes.txtBoton, 
-    textAlign: 'center',
-    textTransform: 'uppercase',
+  text: {
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.button,
+    textTransform: "uppercase",
   },
 });
 

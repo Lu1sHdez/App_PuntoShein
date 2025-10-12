@@ -4,16 +4,17 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ActivityIndicator, View, Text } from 'react-native';
-import useCustomFonts from './styles/fuente';
-
+import fuente from './styles/fuente';
 import Inicio from './app/inicio';
 import Login from './app/auth/login';
 import DrawerDashboard from './app/home/screens/DrawerDashboard';
+import RegistrarPedido from './app/pedidos/RegistrarPedido';
+
 
 const Stack = createStackNavigator();
 
 export default function App() {
-  const fontsLoaded = useCustomFonts();
+  const fontsLoaded = fuente();
   const [initialRoute, setInitialRoute] = useState<'Inicio' | 'Login' | 'Dashboard'>('Inicio');
   const [checkingSession, setCheckingSession] = useState(true);
 
@@ -46,7 +47,7 @@ export default function App() {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <ActivityIndicator size="large" color="#2563eb" />
-        <Text style={{ marginTop: 10, color: '#2563eb' }}>Cargando...</Text>
+        <Text style={{ marginTop: 50, color: '#2563eb' }}>Cargando...</Text>
       </View>
     );
   }
@@ -61,19 +62,24 @@ export default function App() {
           options={{ headerShown: false }}
         />
 
-        
         <Stack.Screen
           name="Login"
           component={Login}
           options={{ headerShown: true, title: 'Iniciar sesión' }}
         />
 
-        
         <Stack.Screen
           name="Dashboard"
           component={DrawerDashboard}
           options={{ headerShown: false }}
         />
+
+        <Stack.Screen
+          name="RegistrarPedido"
+          component={RegistrarPedido}
+          options={{ headerShown: false }}
+        />
+
       </Stack.Navigator>
     </NavigationContainer>
   );

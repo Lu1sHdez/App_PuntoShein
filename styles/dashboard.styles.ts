@@ -1,118 +1,153 @@
-import { StyleSheet, Dimensions } from 'react-native';
-import { colors, fontSizes, spacing } from '../constants/theme';
+import { StyleSheet, Dimensions } from "react-native";
+import { colors } from "../constants/theme";
 
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
+const scale = width / 375;
+const normalize = (size: number) => Math.round(size * scale);
 
 export const styles = StyleSheet.create({
-  container: {
+  scrollContainer: {
     flex: 1,
     backgroundColor: colors.white,
-    paddingHorizontal: width * 0.03,
-    paddingTop: height * 0.04,
+    paddingHorizontal: width * 0.05,
+    paddingTop: height * 0.06,
   },
 
+  /** ---------- AppBar ---------- */
   appBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between', // para centrar el título con espacio igual a ambos lados
-    paddingBottom: spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.graySoft,
-    marginBottom: spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: height * 0.03,
   },
-
   menuButton: {
-    width: 40,
-    alignItems: 'flex-start',
+    padding: 4,
+    zIndex: 2 
   },
-
-  titleContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  titleWrapper: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    justifyContent: "center",
   },
-
   title: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: fontSizes.title,
-    color: colors.textPrimary,
-    textAlign: 'center',
+    fontFamily: "Poppins_700Bold",
+    fontSize: normalize(22),
+    color: "#333333",
+    textAlign: "center"
   },
 
+  /** ---------- Tarjetas resumen ---------- */
+  cardsContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    marginBottom: height * 0.02,
+  },
   card: {
-    flex: 1,
-    margin: spacing.sm,
-    padding: spacing.md,
+    width: "47%",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
+    borderColor: "#E0E0E0",
     borderRadius: 12,
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start',
-    backgroundColor: colors.white,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
+    padding: 16,
+    marginBottom: 14,
   },
-
-  cardContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.xs,
-    marginLeft: -15,
+  iconChip: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#F5F5F5",
+    marginBottom: 6,
   },
-
   cardTitle: {
-    fontFamily: 'Poppins_500Medium',
-    fontSize: 20,
-    color: colors.textPrimary,
+    fontFamily: "Poppins_500Medium",
+    fontSize: normalize(14),
+    color: "#333333",
   },
-
   cardValue: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 30,
-    color: colors.textPrimary,
-    marginTop: spacing.xs,
+    fontFamily: "Poppins_700Bold",
+    fontSize: normalize(24),
+    color: "#333333",
+  },
+  cardSubtitle: {
+    fontFamily: "Poppins_400Regular",
+    fontSize: normalize(12),
+    color: "#828282",
   },
 
-  cardIcon: {
-    marginRight: 2,
-    alignSelf: 'flex-start',
+  /** ---------- Accesos rápidos ---------- */
+  quickAccessSection: { marginBottom: height * 0.03 },
+  sectionTitle: {
+    fontFamily: "Poppins_600SemiBold",
+    fontSize: normalize(15),
+    color: "#333333",
+    marginBottom: 8,
   },
-
-  cardTextContainer: {
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    marginLeft: 0,
-  },
-
   quickAccessContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: spacing.lg,
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
-
-  quickAccessButton: {
+  quickButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     flex: 1,
-    marginHorizontal: spacing.sm,
-    paddingVertical: 14,
+    height: 46,
     borderRadius: 12,
-    backgroundColor: colors.white,
-    borderColor: colors.graySoft,
     borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    borderColor: "#E0E0E0",
+    backgroundColor: "#FFFFFF",
+    marginHorizontal: 4,
+    gap: 6,
+  },
+  primaryButton: { borderColor: "#2563EB" },
+  secondaryButton: { borderColor: "#E0E0E0" },
+  quickButtonText: {
+    fontFamily: "Poppins_500Medium",
+    fontSize: normalize(14),
+    color: "#333333",
   },
 
-  quickAccessButtonText: {
-    fontFamily: 'Poppins_600SemiBold',
-    fontSize: 16,
-    color: colors.textPrimary,
+  /** ---------- Actividad reciente ---------- */
+  activitySection: { marginBottom: height * 0.05 },
+  activityHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
   },
-
+  linkText: {
+    fontFamily: "Poppins_400Regular",
+    fontSize: normalize(12),
+    color: "#2563EB",
+  },
+  activityItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#F0F0F0",
+  },
+  activityContent: { flex: 1, marginRight: 10 },
   activityTitle: {
-    fontFamily: 'Poppins_600SemiBold',
-    fontSize: 16,
-    color: colors.textPrimary,
-    marginTop: spacing.lg,
+    fontFamily: "Poppins_500Medium",
+    fontSize: normalize(14),
+    color: "#333333",
+    marginBottom: 2,
+  },
+  activityMeta: {
+    fontFamily: "Poppins_400Regular",
+    fontSize: normalize(12),
+    color: "#828282",
+  },
+  activityTime: {
+    fontFamily: "Poppins_400Regular",
+    fontSize: normalize(12),
+    color: "#828282",
   },
 });

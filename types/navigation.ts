@@ -4,5 +4,6 @@ export type RootStackParamList = {
     Login: undefined;
     Dashboard: undefined;
     DrawerDashboard :undefined;
+    RegistrarPedido: undefined;
   };
   
