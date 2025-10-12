@@ -1,175 +1,125 @@
-import { StyleSheet, Dimensions, Platform } from "react-native";
+import { StyleSheet } from "react-native";
+import { colors, fonts, fontSizes, spacing, metrics } from "../../../constants/theme";
 
-const { width, height } = Dimensions.get("window");
-const isSmallDevice = width < 360;
-const isTablet = width > 768;
+const { width, height } = metrics;
 
 export const styles = StyleSheet.create({
+  /** ===== SECCIÓN PRINCIPAL ===== **/
   section: {
-    paddingHorizontal: width * 0.05,
-    paddingTop: height * 0.02,
+    paddingHorizontal: spacing.sm,
+    marginTop: spacing.md,
   },
 
-  // === FILA PRINCIPAL ===
   rowContainer: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    marginBottom: spacing.xs,
   },
 
-  // === ETIQUETA ===
   label: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: isSmallDevice ? 14 : isTablet ? 20 : 16,
-    color: "#333333",
-    marginRight: 10,
-    flexShrink: 0,
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.body,
+    color: colors.textPrimary,
   },
 
-  // === SELECTOR DE CLIENTE ===
   dropdownInline: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-    borderRadius: 10,
-    paddingVertical: Platform.OS === "ios" ? 10 : height * 0.012,
-    paddingHorizontal: width * 0.03,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#FFF",
+    justifyContent: "space-between",
+    flex: 1,
+    marginLeft: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.graySoft,
+    borderRadius: 10,
+    backgroundColor: colors.white,
+    paddingVertical: height * 0.014,
+    paddingHorizontal: spacing.sm,
   },
 
   dropdownText: {
-    color: "#333333",
-    fontFamily: "Poppins_400Regular",
-    fontSize: isSmallDevice ? 14 : isTablet ? 18 : 16,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textPrimary,
+    flex: 1,
   },
 
-  // === BOTÓN NUEVO CLIENTE ===
+  /** ===== BOTÓN NUEVO CLIENTE ===== **/
   newClientBtn: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: height * 0.01,
-  },
-  addLink: {
-    color: "#2563EB",
-    fontFamily: "Poppins_500Medium",
-    fontSize: isSmallDevice ? 14 : isTablet ? 18 : 16,
-    marginTop: 4,
-    textDecorationLine: "underline",
+    marginTop: spacing.xs,
   },
 
-  // === MODAL GENERAL ===
+  addLink: {
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.small,
+    color: colors.primary,
+  },
+
+  /** ===== MODAL (SELECCIONAR CLIENTE) ===== **/
   modalOverlay: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(0,0,0,0.4)",
-    paddingHorizontal: width * 0.03,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    paddingHorizontal: spacing.md,
   },
 
   modalContainer: {
-    width: "90%",
-    maxHeight: height * 0.75,
-    backgroundColor: "#FFF",
+    width: "100%",
+    backgroundColor: colors.white,
     borderRadius: 12,
-    padding: width * 0.04,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    transform: [{ scale: 1 }],
+    padding: spacing.md,
   },
-  
 
   modalTitle: {
-    fontFamily: "Poppins_600SemiBold",
-    fontSize: isSmallDevice ? 16 : isTablet ? 22 : 18,
-    color: "#333",
-    marginBottom: 12,
+    fontFamily: fonts.bold,
+    fontSize: fontSizes.subtitle,
+    color: colors.textPrimary,
     textAlign: "center",
+    marginBottom: spacing.sm,
   },
 
-  // === ELEMENTOS DE LA LISTA ===
   modalItem: {
-    paddingVertical: height * 0.012,
+    paddingVertical: spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: "#EAEAEA",
+    borderBottomColor: colors.graySoft,
   },
+
   modalItemText: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: isSmallDevice ? 14 : isTablet ? 18 : 16,
-    color: "#333",
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.body,
+    color: colors.textPrimary,
   },
+
   modalSubText: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: isSmallDevice ? 12 : isTablet ? 16 : 13,
-    color: "#777",
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
   },
 
-  // === TEXTOS DE VACÍO ===
   emptyText: {
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
     textAlign: "center",
-    fontFamily: "Poppins_400Regular",
-    fontSize: isSmallDevice ? 13 : isTablet ? 17 : 15,
-    color: "#777",
-    marginVertical: height * 0.02,
+    paddingVertical: spacing.sm,
   },
 
-  // === BOTONES ===
   modalCloseBtn: {
-    backgroundColor: "#2563EB",
-    paddingVertical: height * 0.015,
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 10,
     alignItems: "center",
-    marginTop: height * 0.015,
+    justifyContent: "center",
+    paddingVertical: spacing.sm,
+    marginTop: spacing.md,
   },
+
   modalCloseText: {
-    color: "#FFF",
-    fontFamily: "Poppins_500Medium",
-    fontSize: isSmallDevice ? 14 : isTablet ? 18 : 16,
-  },
-
-  // === INPUTS ===
-  input: {
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-    borderRadius: 8,
-    paddingVertical: Platform.OS === "ios" ? 10 : height * 0.012,
-    paddingHorizontal: width * 0.03,
-    fontFamily: "Poppins_400Regular",
-    fontSize: isSmallDevice ? 13 : isTablet ? 17 : 14,
-    color: "#333",
-    marginBottom: height * 0.012,
-  },
-
-  // === GÉNERO ===
-  genderContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    marginVertical: height * 0.015,
-  },
-  genderOption: {
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-    borderRadius: 8,
-    paddingVertical: height * 0.01,
-    paddingHorizontal: width * 0.06,
-    backgroundColor: "#FFF",
-  },
-  genderOptionSelected: {
-    borderColor: "#2563EB",
-    backgroundColor: "#DBEAFE",
-  },
-  genderText: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: isSmallDevice ? 13 : isTablet ? 17 : 14,
-    color: "#333",
-  },
-  genderTextSelected: {
-    color: "#2563EB",
-    fontFamily: "Poppins_500Medium",
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.button,
+    color: colors.white,
+    textTransform: "uppercase",
   },
 });

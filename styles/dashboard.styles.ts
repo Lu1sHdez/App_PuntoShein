@@ -1,9 +1,7 @@
-import { StyleSheet, Dimensions } from "react-native";
-import { colors } from "../constants/theme";
+import { StyleSheet } from "react-native";
+import { colors, fonts, fontSizes, spacing, metrics } from "../constants/theme";
 
-const { width, height } = Dimensions.get("window");
-const scale = width / 375;
-const normalize = (size: number) => Math.round(size * scale);
+const { width, height } = metrics;
 
 export const styles = StyleSheet.create({
   scrollContainer: {
@@ -21,8 +19,8 @@ export const styles = StyleSheet.create({
     marginBottom: height * 0.03,
   },
   menuButton: {
-    padding: 4,
-    zIndex: 2 
+    padding: spacing.xs,
+    zIndex: 2,
   },
   titleWrapper: {
     position: "absolute",
@@ -32,10 +30,10 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    fontFamily: "Poppins_700Bold",
-    fontSize: normalize(22),
-    color: "#333333",
-    textAlign: "center"
+    fontFamily: fonts.bold,
+    fontSize: fontSizes.title,
+    color: colors.textPrimary,
+    textAlign: "center",
   },
 
   /** ---------- Tarjetas resumen ---------- */
@@ -47,12 +45,12 @@ export const styles = StyleSheet.create({
   },
   card: {
     width: "47%",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     borderWidth: 1,
-    borderColor: "#E0E0E0",
+    borderColor: colors.graySoft,
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 14,
+    padding: spacing.md,
+    marginBottom: spacing.sm,
   },
   iconChip: {
     width: 30,
@@ -60,32 +58,32 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#F5F5F5",
-    marginBottom: 6,
+    backgroundColor: colors.grayLight,
+    marginBottom: spacing.xs,
   },
   cardTitle: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: normalize(14),
-    color: "#333333",
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.body,
+    color: colors.textPrimary,
   },
   cardValue: {
-    fontFamily: "Poppins_700Bold",
-    fontSize: normalize(24),
-    color: "#333333",
+    fontFamily: fonts.bold,
+    fontSize: fontSizes.subtitle,
+    color: colors.textPrimary,
   },
   cardSubtitle: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: normalize(12),
-    color: "#828282",
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
   },
 
   /** ---------- Accesos rápidos ---------- */
   quickAccessSection: { marginBottom: height * 0.03 },
   sectionTitle: {
-    fontFamily: "Poppins_600SemiBold",
-    fontSize: normalize(15),
-    color: "#333333",
-    marginBottom: 8,
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.body,
+    color: colors.textPrimary,
+    marginBottom: spacing.xs,
   },
   quickAccessContainer: {
     flexDirection: "row",
@@ -99,17 +97,17 @@ export const styles = StyleSheet.create({
     height: 46,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#E0E0E0",
-    backgroundColor: "#FFFFFF",
+    borderColor: colors.graySoft,
+    backgroundColor: colors.white,
     marginHorizontal: 4,
     gap: 6,
   },
-  primaryButton: { borderColor: "#2563EB" },
-  secondaryButton: { borderColor: "#E0E0E0" },
+  primaryButton: { borderColor: colors.primary },
+  secondaryButton: { borderColor: colors.graySoft },
   quickButtonText: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: normalize(14),
-    color: "#333333",
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.small,
+    color: colors.textPrimary,
   },
 
   /** ---------- Actividad reciente ---------- */
@@ -118,36 +116,36 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 8,
+    marginBottom: spacing.xs,
   },
   linkText: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: normalize(12),
-    color: "#2563EB",
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.primary,
   },
   activityItem: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    paddingVertical: 10,
+    paddingVertical: spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: "#F0F0F0",
+    borderBottomColor: colors.grayLight,
   },
   activityContent: { flex: 1, marginRight: 10 },
   activityTitle: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: normalize(14),
-    color: "#333333",
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.body,
+    color: colors.textPrimary,
     marginBottom: 2,
   },
   activityMeta: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: normalize(12),
-    color: "#828282",
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
   },
   activityTime: {
-    fontFamily: "Poppins_400Regular",
-    fontSize: normalize(12),
-    color: "#828282",
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
   },
 });

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import CustomButton from "../../components/Button";
 import {
   View,
   Text,
@@ -123,17 +124,19 @@ export default function Login({ navigation }: any) {
             </TouchableOpacity>
           </View>
 
-          {/* BOTÓN */}
           {loading ? (
             <View style={{ alignItems: "center", marginTop: 10 }}>
               <ActivityIndicator size="large" color="#4F4F4F" />
               <Text style={{ marginTop: 10, color: "#4F4F4F" }}>Cargando...</Text>
             </View>
           ) : (
-            <TouchableOpacity style={styles.button} onPress={handleLogin}>
-              <Text style={styles.buttonText}>Iniciar sesión</Text>
-            </TouchableOpacity>
+            <CustomButton
+              title="Iniciar sesión"
+              onPress={handleLogin}
+              style={{ marginTop: 10 }}
+            />
           )}
+
 
           {/* PIE */}
           <Text style={styles.footerText}>

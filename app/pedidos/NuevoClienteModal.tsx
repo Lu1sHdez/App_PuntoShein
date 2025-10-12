@@ -10,14 +10,17 @@ import {
   Alert,
 } from "react-native";
 import axios from "axios";
+import { colors } from "../../constants/theme";
+import CustomButton from "../../components/Button";
 import { API_URL } from "../../constants/config";
-import { styles } from "./styles/seleccionarCliente";
+import { styles } from "./styles/nuevoCliente";
 
 type Props = {
   visible: boolean;
   onClose: () => void;
-  onClienteCreado: () => Promise<void>;
+  onClienteCreado: (clienteCreado: any) => Promise<void>; 
 };
+
 
 const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado }) => {
   const [loading, setLoading] = useState(false);
@@ -49,11 +52,16 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
 
     try {
       setLoading(true);
-      await axios.post(`${API_URL}/api/app/clientes/registrar`, {
+      const response = await axios.post(`${API_URL}/api/app/clientes/registrar`, {
         ...nuevoCliente,
         genero: nuevoCliente.genero || "Otro",
       });
-
+      
+      const clienteCreado = response.data.cliente || response.data;
+      
+      // notifica al padre con el cliente creado
+      await onClienteCreado(clienteCreado);
+      
       Alert.alert("Éxito", "Cliente registrado correctamente.");
       setNuevoCliente({
         nombre: "",
@@ -64,8 +72,7 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
         direccion: "",
         genero: "",
       });
-
-      await onClienteCreado();
+      
       onClose();
     } catch (error: any) {
       console.error("Error al crear cliente:", error);
@@ -165,25 +172,29 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
             </View>
           </ScrollView>
 
-          <TouchableOpacity
-            style={styles.modalCloseBtn}
-            onPress={guardarNuevoCliente}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color="#FFF" />
-            ) : (
-              <Text style={styles.modalCloseText}>Guardar cliente</Text>
-            )}
-          </TouchableOpacity>
+          {/* === BOTONES === */}
+          <View style={styles.buttonRow}>
+            <TouchableOpacity
+              style={[styles.actionButton, { backgroundColor: colors.primary }]}
+              onPress={guardarNuevoCliente}
+              disabled={loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#FFF" />
+              ) : (
+                <Text style={styles.actionButtonText}>Guardar</Text>
+              )}
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.modalCloseBtn, { backgroundColor: "#888", marginTop: 10 }]}
-            onPress={onClose}
-            disabled={loading}
-          >
-            <Text style={styles.modalCloseText}>Cancelar</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.actionButton, { backgroundColor: colors.grayDark }]}
+              onPress={onClose}
+              disabled={loading}
+            >
+              <Text style={styles.actionButtonText}>Cancelar</Text>
+            </TouchableOpacity>
+          </View>
+
         </View>
       </View>
     </Modal>

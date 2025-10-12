@@ -122,15 +122,17 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
         </View>
       </Modal>
 
-      {/* === Modal Nuevo Cliente (separado en otro componente) === */}
       <NuevoClienteModal
         visible={modalNuevoVisible}
         onClose={() => setModalNuevoVisible(false)}
-        onClienteCreado={async () => {
+        onClienteCreado={async (nuevoCliente) => {
           await fetchClientes();
+          if (nuevoCliente) {
+            seleccionar(nuevoCliente); 
+          }
         }}
       />
-    </View>
+    </View> 
   );
 };
 

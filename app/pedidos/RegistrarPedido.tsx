@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  Dimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -38,16 +37,14 @@ const RegistrarPedido = () => {
       {/* === CONTENIDO PRINCIPAL === */}
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 60 }}
+        contentContainerStyle={{ paddingBottom: 80 }}
       >
         {/* === COMPONENTE CLIENTE === */}
         <SeleccionarCliente />
 
         {/* === AQUÍ IRÁN LAS DEMÁS SECCIONES DEL PEDIDO === */}
         <View style={styles.section}>
-          <Text style={{ fontFamily: "Poppins_500Medium", color: "#666" }}>
-            Aquí irán los demás campos del pedido (productos, totales, notas, etc.)
-          </Text>
+
         </View>
       </ScrollView>
 
@@ -57,7 +54,7 @@ const RegistrarPedido = () => {
           style={styles.saveButtonPrimary}
           onPress={() => alert("Pedido guardado correctamente")}
         >
-          <Text style={styles.saveButtonText}>GUARDAR PEDIDO</Text>
+          <Text style={styles.saveButtonText}>Guardar pedido</Text>
         </TouchableOpacity>
       </View>
     </View>

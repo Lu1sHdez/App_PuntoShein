@@ -1,11 +1,7 @@
-import { StyleSheet, Dimensions, Platform } from "react-native";
-import { colors, spacing } from "../constants/theme";
+import { StyleSheet } from "react-native";
+import { colors, spacing, fonts, fontSizes, metrics } from "../constants/theme";
 
-const { width, height } = Dimensions.get("window");
-
-// Escalado adaptable basado en ancho y densidad
-const scale = width / 375;
-const normalize = (size: number) => Math.round(size * scale);
+const { width, height } = metrics;
 
 export const styles = StyleSheet.create({
   scrollContainer: {
@@ -29,8 +25,8 @@ export const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: "Poppins_700Bold",
-    fontSize: normalize(26),
+    fontFamily: fonts.bold,
+    fontSize: fontSizes.title,
     color: colors.textPrimary,
     textAlign: "center",
     marginBottom: spacing.xs,
@@ -38,10 +34,10 @@ export const styles = StyleSheet.create({
 
   subtitleText: {
     textAlign: "center",
-    fontFamily: "Poppins_400Regular",
+    fontFamily: fonts.regular,
     maxWidth: width * 0.8,
-    fontSize: normalize(14),
-    color: "#828282",
+    fontSize: fontSizes.body,
+    color: colors.textSecondary,
     marginBottom: height * 0.025,
   },
 
@@ -51,20 +47,20 @@ export const styles = StyleSheet.create({
   },
 
   inputLabel: {
-    fontFamily: "Poppins_500Medium",
-    fontSize: normalize(14),
+    fontFamily: fonts.medium,
+    fontSize: fontSizes.small,
     color: colors.textPrimary,
     marginBottom: spacing.xs,
   },
 
   input: {
     width: "100%",
-    paddingVertical: normalize(12),
+    paddingVertical: spacing.sm,
     paddingHorizontal: width * 0.04,
     borderRadius: 10,
     backgroundColor: colors.grayLight,
-    fontSize: normalize(15),
-    fontFamily: "Poppins_400Regular",
+    fontSize: fontSizes.body,
+    fontFamily: fonts.regular,
     color: colors.textPrimary,
   },
 
@@ -83,31 +79,9 @@ export const styles = StyleSheet.create({
     zIndex: 2,
   },
 
-  button: {
-    backgroundColor: "#2563EB",
-    width: "100%",
-    paddingVertical: normalize(14),
-    borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: spacing.sm,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3, 
-  },
-
-  buttonText: {
-    color: "#fff",
-    fontFamily: "Poppins_600SemiBold",
-    fontSize: normalize(18),
-    textTransform: "uppercase",
-  },
-
   footerText: {
-    fontFamily: "Poppins_300Light",
-    fontSize: normalize(12),
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
     color: colors.textSecondary,
     textAlign: "center",
     marginTop: height * 0.1,
