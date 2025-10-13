@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
 
   inputLabel: {
     fontFamily: fonts.medium,
-    fontSize: fontSizes.small,
+    fontSize: fontSizes.body,
     color: colors.textPrimary,
     marginBottom: spacing.xs,
   },

@@ -2,8 +2,8 @@ import { Dimensions } from "react-native";
 
 const { width, height } = Dimensions.get("window");
 
-// Escaladores adaptativos
-const scale = (size: number) => (width / 375) * size; // 375 = iPhone base
+
+const scale = (size: number) => (width / 375) * size; 
 const verticalScale = (size: number) => (height / 812) * size;
 const moderateScale = (size: number, factor = 0.5) =>
   size + (scale(size) - size) * factor;
@@ -31,13 +31,15 @@ export const fonts = {
 
 export const fontSizes = {
   title: moderateScale(28),
-  subtitle: moderateScale(20),
-  body: moderateScale(16),
+  subtitle: moderateScale(22),
+  label:moderateScale(20),
+  body: moderateScale(18),
   small: moderateScale(14),
-  button: moderateScale(20),
+  button: moderateScale(18),
 };
 
 export const spacing = {
+  small: scale(12),
   xs: scale(4),
   sm: scale(8),
   md: scale(16),

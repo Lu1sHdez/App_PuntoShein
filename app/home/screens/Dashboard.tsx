@@ -1,4 +1,4 @@
-// frontend/app/home/screens/Dashboard.tsx
+
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../../types/navigation";
@@ -53,7 +53,7 @@ const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
 
   return (
     <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-      {/* === AppBar === */}
+      
       <View style={styles.appBar}>
         <TouchableOpacity style={styles.menuButton} onPress={toggleDrawer}>
           <Ionicons name="menu" size={28} color="#333" />
@@ -64,7 +64,7 @@ const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
         
       </View>
 
-      {/* === Tarjetas resumen === */}
+      
       <View style={styles.cardsContainer}>
         {resumenData.map((item) => (
           <View key={item.id} style={[styles.card, { borderColor: item.color }]}>
@@ -78,7 +78,7 @@ const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
         ))}
       </View>
 
-      {/* === Accesos rápidos === */}
+      
       <View style={styles.quickAccessSection}>
         <Text style={styles.sectionTitle}>Accesos rápidos</Text>
         <View style={styles.quickAccessContainer}>
@@ -103,7 +103,7 @@ const Dashboard = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
         </View>
       </View>
 
-      {/* === Actividad reciente === */}
+      
       <View style={styles.activitySection}>
         <View style={styles.activityHeader}>
           <Text style={styles.sectionTitle}>Actividad reciente</Text>

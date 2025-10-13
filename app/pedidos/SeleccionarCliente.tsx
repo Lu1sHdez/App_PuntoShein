@@ -9,18 +9,23 @@ import {
   ActivityIndicator,
   Alert,
 } from "react-native";
+import { ordenarClientesPorSeleccion } from "./Funciones/clienteSeleccionado";
 import { Ionicons } from "@expo/vector-icons";
 import axios from "axios";
 import { API_URL } from "../../constants/config";
+import { useAlert } from "../context/AlertContext";
 import { styles } from "./styles/seleccionarCliente";
-import NuevoClienteModal from "./NuevoClienteModal"; 
+import NuevoClienteModal from "./NuevoClienteModal";
 
 type Props = {
   onClienteSeleccionado?: (cliente: any) => void;
 };
 
-const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} }) => {
-  const [cliente, setCliente] = useState("Seleccionar");
+const SeleccionarCliente: React.FC<Props> = ({
+  onClienteSeleccionado = () => ,
+}) => {
+  const {showAlert}= useAlert();
+  const [clienteSeleccionado, setClienteSeleccionado] = useState<any | null>(null);
   const [clientes, setClientes] = useState<any[]>([]);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalNuevoVisible, setModalNuevoVisible] = useState(false);
@@ -33,7 +38,7 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
       setClientes(response.data || []);
     } catch (error) {
       console.error("Error al obtener clientes:", error);
-      Alert.alert("Error", "No se pudieron obtener los clientes.");
+      showAlert("Error", "No se pudieron obtener los clientes.", "error");
     } finally {
       setLoading(false);
     }
@@ -43,19 +48,15 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
     fetchClientes();
   }, []);
 
-  const seleccionar = (clienteSeleccionado: any) => {
-    const nombreCompleto = `${clienteSeleccionado.nombre} ${clienteSeleccionado.apellido_paterno} ${
-      clienteSeleccionado.apellido_materno || ""
-    }`;
-
-    setCliente(nombreCompleto.trim());
+  const seleccionar = (cliente: any) => {
+    setClienteSeleccionado(cliente);
     setModalVisible(false);
-    onClienteSeleccionado(clienteSeleccionado);
+    onClienteSeleccionado(cliente);
   };
 
   return (
     <View style={styles.section}>
-      {/* === Selector principal === */}
+      
       <View style={styles.rowContainer}>
         <Text style={styles.label}>Cliente:</Text>
 
@@ -63,12 +64,16 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
           style={styles.dropdownInline}
           onPress={() => setModalVisible(true)}
         >
-          <Text style={styles.dropdownText}>{cliente}</Text>
+          <Text style={styles.dropdownText}>
+            {clienteSeleccionado
+              ? `${clienteSeleccionado.nombre} ${clienteSeleccionado.apellido_paterno} ${clienteSeleccionado.apellido_materno || ""}`
+              : "Seleccionar"}
+          </Text>
           <Ionicons name="chevron-down" size={18} color="#333" />
         </TouchableOpacity>
       </View>
 
-      {/* === Botón para crear nuevo cliente === */}
+      
       <TouchableOpacity
         style={styles.newClientBtn}
         onPress={() => setModalNuevoVisible(true)}
@@ -79,7 +84,7 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
         </Text>
       </TouchableOpacity>
 
-      {/* === Modal Seleccionar Cliente === */}
+      
       <Modal
         animationType="fade"
         transparent
@@ -96,17 +101,30 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
               <Text style={styles.emptyText}>No hay clientes registrados.</Text>
             ) : (
               <FlatList
-                data={clientes}
+                data={ordenarClientesPorSeleccion(clientes, clienteSeleccionado)}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                   <Pressable
-                    style={styles.modalItem}
+                    style={[
+                      styles.modalItem,
+                      clienteSeleccionado?.id === item.id && {
+                        backgroundColor: "#D4E3FC",
+                        borderRadius: 12,
+                      },
+                    ]}
                     onPress={() => seleccionar(item)}
                   >
-                    <Text style={styles.modalItemText}>
-                      {item.nombre} {item.apellido_paterno} {item.apellido_materno}
-                    </Text>
-                    <Text style={styles.modalSubText}>{item.telefono}</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                      <View>
+                        <Text style={styles.modalItemText}>
+                          {item.nombre} {item.apellido_paterno} {item.apellido_materno}
+                        </Text>
+                        <Text style={styles.modalSubText}>{item.telefono}</Text>
+                      </View>
+                      {clienteSeleccionado?.id === item.id && (
+                        <Ionicons name="checkmark-circle" size={22} color="#2563EB" />
+                      )}
+                    </View>
                   </Pressable>
                 )}
               />
@@ -122,17 +140,18 @@ const SeleccionarCliente: React.FC<Props> = ({ onClienteSeleccionado = () => {} 
         </View>
       </Modal>
 
+      
       <NuevoClienteModal
         visible={modalNuevoVisible}
         onClose={() => setModalNuevoVisible(false)}
         onClienteCreado={async (nuevoCliente) => {
           await fetchClientes();
           if (nuevoCliente) {
-            seleccionar(nuevoCliente); 
+            seleccionar(nuevoCliente);
           }
         }}
       />
-    </View> 
+    </View>
   );
 };
 

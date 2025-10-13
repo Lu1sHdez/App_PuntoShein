@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     paddingTop: height * 0.06,
   },
 
-  /** ---------- AppBar ---------- */
+  
   appBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
   },
 
-  /** ---------- Tarjetas resumen ---------- */
+  
   cardsContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
 
-  /** ---------- Accesos rápidos ---------- */
+  
   quickAccessSection: { marginBottom: height * 0.03 },
   sectionTitle: {
     fontFamily: fonts.medium,
@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
 
-  /** ---------- Actividad reciente ---------- */
+  
   activitySection: { marginBottom: height * 0.05 },
   activityHeader: {
     flexDirection: "row",
