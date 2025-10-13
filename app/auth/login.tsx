@@ -17,8 +17,10 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { styles } from "../../styles/login.styles";
 import { API_URL } from "../../constants/config";
+import { useAlert } from "../context/AlertContext";
 
 export default function Login({ navigation }: any) {
+  const {showAlert} = useAlert();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,8 +28,8 @@ export default function Login({ navigation }: any) {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert("Error", "Por favor ingresa tu correo y contraseña");
-      return;
+      showAlert("Campos incompletos", "Por favor ingresa tu correo y contraseña.", "warning");
+     return;
     }
 
     setLoading(true);
@@ -40,23 +42,21 @@ export default function Login({ navigation }: any) {
       const { usuario, token } = response.data;
       await AsyncStorage.setItem("userToken", token);
 
-      Alert.alert(
+      showAlert(
         "Inicio de sesión exitoso",
         `Bienvenido ${usuario.nombre_usuario} (${usuario.rol})`,
-        [
-          {
-            text: "Continuar",
-            onPress: () =>
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "Dashboard" }],
-              }),
-          },
-        ]
+        "success"
       );
+
+      setTimeout(() => {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Dashboard" }],
+        });
+      }, 1000);
     } catch (error: any) {
       const mensaje = error.response?.data?.mensaje || "Credenciales incorrectas";
-      Alert.alert("Error de inicio de sesión", mensaje);
+      showAlert("Error de inicio de sesión", mensaje, "error");
       console.log("Error real del servidor:", error.response?.data || error.message);
     } finally {
       setLoading(false);
@@ -73,18 +73,18 @@ export default function Login({ navigation }: any) {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.container}>
-          {/* LOGO */}
+          
           <Image
             source={require("../../assets/logo.png")}
             style={styles.logo}
             resizeMode="contain"
           />
 
-          {/* TÍTULO */}
+          
           <Text style={styles.title}>Iniciar sesión</Text>
           <Text style={styles.subtitleText}>¡Hola! Nos alegra verte de nuevo</Text>
 
-          {/* CORREO */}
+          
           <View style={styles.inputContainer}>
             <Text style={styles.inputLabel}>Correo electrónico</Text>
             <TextInput
@@ -98,7 +98,7 @@ export default function Login({ navigation }: any) {
             />
           </View>
 
-          {/* CONTRASEÑA */}
+          
           <View style={styles.passwordContainer}>
             <View style={{ flex: 1 }}>
               <Text style={styles.inputLabel}>Contraseña</Text>
@@ -138,7 +138,7 @@ export default function Login({ navigation }: any) {
           )}
 
 
-          {/* PIE */}
+          
           <Text style={styles.footerText}>
             © 2025 Punto Shein - Tu control en un solo lugar
           </Text>

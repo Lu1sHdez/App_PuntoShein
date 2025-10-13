@@ -11,9 +11,9 @@ import {
 } from "react-native";
 import axios from "axios";
 import { colors } from "../../constants/theme";
-import CustomButton from "../../components/Button";
 import { API_URL } from "../../constants/config";
 import { styles } from "./styles/nuevoCliente";
+import { useAlert } from "../context/AlertContext";
 
 type Props = {
   visible: boolean;
@@ -23,6 +23,8 @@ type Props = {
 
 
 const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado }) => {
+  const {showAlert} = useAlert();
+
   const [loading, setLoading] = useState(false);
   const [nuevoCliente, setNuevoCliente] = useState({
     nombre: "",
@@ -38,15 +40,16 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
     const { nombre, apellido_paterno, telefono } = nuevoCliente;
 
     if (!nombre || !apellido_paterno || !telefono) {
-      Alert.alert(
+      showAlert(
         "Campos requeridos",
-        "Completa los campos obligatorios: nombre, apellido paterno y teléfono."
-      );
+        "Completa los campos obligatorios: nombre, apellido paterno y teléfono.",
+        "warning"
+      );      
       return;
     }
 
     if (!/^\d{10}$/.test(telefono)) {
-      Alert.alert("Teléfono inválido", "Debe contener exactamente 10 dígitos.");
+      showAlert("Teléfono inválido", "Debe contener exactamente 10 dígitos.", "warning");
       return;
     }
 
@@ -59,10 +62,10 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
       
       const clienteCreado = response.data.cliente || response.data;
       
-      // notifica al padre con el cliente creado
+      
       await onClienteCreado(clienteCreado);
       
-      Alert.alert("Éxito", "Cliente registrado correctamente.");
+      showAlert("Éxito", "Cliente registrado correctamente.", "success");
       setNuevoCliente({
         nombre: "",
         apellido_paterno: "",
@@ -77,7 +80,7 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
     } catch (error: any) {
       console.error("Error al crear cliente:", error);
       const msg = error.response?.data?.mensaje || "No se pudo crear el cliente.";
-      Alert.alert("Error", msg);
+      showAlert("Error", msg, "error");
     } finally {
       setLoading(false);
     }
@@ -172,7 +175,7 @@ const NuevoClienteModal: React.FC<Props> = ({ visible, onClose, onClienteCreado 
             </View>
           </ScrollView>
 
-          {/* === BOTONES === */}
+          
           <View style={styles.buttonRow}>
             <TouchableOpacity
               style={[styles.actionButton, { backgroundColor: colors.primary }]}

@@ -4,10 +4,10 @@ import { colors, fonts, fontSizes, spacing, metrics } from "../../../constants/t
 const { width, height } = metrics;
 
 export const styles = StyleSheet.create({
-  /** ===== SECCIÓN PRINCIPAL ===== **/
+  
   section: {
     paddingHorizontal: spacing.sm,
-    marginTop: spacing.md,
+    marginTop: spacing.small,
   },
 
   rowContainer: {
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  /** ===== BOTÓN NUEVO CLIENTE ===== **/
+  
   newClientBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
     color: colors.primary,
   },
 
-  /** ===== MODAL (SELECCIONAR CLIENTE) ===== **/
+  
   modalOverlay: {
     flex: 1,
     justifyContent: "center",
@@ -107,6 +107,7 @@ export const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
 
+
   modalCloseBtn: {
     backgroundColor: colors.primary,
     borderRadius: 10,
@@ -122,4 +123,5 @@ export const styles = StyleSheet.create({
     color: colors.white,
     textTransform: "uppercase",
   },
+  
 });

@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import { menuStyles, iconSize } from "../../../styles/menu.styles";
 import { colors } from "../../../constants/theme";
-
 import {
   View,
   Text,
   TouchableOpacity,
   Animated,
   Dimensions,
-  Alert,
   ActivityIndicator,
   Image,
   TouchableWithoutFeedback,
@@ -16,9 +14,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import Dashboard from "./Dashboard";
 import { useNavigation } from "@react-navigation/native";
-import axios from "axios";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { API_URL } from "../../../constants/config";
+import { handleLogout } from "./logout/logout";
 
 const { width } = Dimensions.get("window");
 const drawerWidth = width * 0.72;
@@ -44,36 +40,8 @@ const DrawerDashboard = () => {
     toggleDrawer();
   };
 
-  const handleLogout = async () => {
-    Alert.alert("Cerrar sesión", "¿Seguro que deseas cerrar tu sesión?", [
-      { text: "Cancelar", style: "cancel" },
-      {
-        text: "Sí, salir",
-        style: "destructive",
-        onPress: async () => {
-          setLoading(true);
-          try {
-            await axios.post(`${API_URL}/api/app/autenticacion/logout`, {}, { withCredentials: true });
-            await AsyncStorage.removeItem("userToken");
-            toggleDrawer();
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Login" as never }],
-            });
-            Alert.alert("Sesión cerrada", "Has cerrado sesión correctamente.");
-          } catch (error: any) {
-            const mensaje = error.response?.data?.mensaje || "No se pudo cerrar la sesión.";
-            Alert.alert("Error", mensaje);
-          } finally {
-            setLoading(false);
-          }
-        },
-      },
-    ]);
-  };
-
   return (
-    <View style={{ flex: 1, backgroundColor: colors.white  }}>
+    <View style={{ flex: 1, backgroundColor: colors.white }}>
       <Dashboard toggleDrawer={toggleDrawer} />
 
       {isOpen && (
@@ -88,7 +56,7 @@ const DrawerDashboard = () => {
           { transform: [{ translateX: animation }] },
         ]}
       >
-        {/* ENCABEZADO */}
+        
         <View style={menuStyles.header}>
           <TouchableOpacity onPress={toggleDrawer} style={menuStyles.closeButton}>
             <Ionicons name="close" size={iconSize} color="#333" />
@@ -104,7 +72,7 @@ const DrawerDashboard = () => {
           <Text style={menuStyles.userEmail}>yucels.anai@gmail.com</Text>
         </View>
 
-        {/* LISTA DE OPCIONES */}
+        
         <View style={menuStyles.drawerContent}>
           {[
             { name: "Inicio", icon: "home-outline", activeIcon: "home" },
@@ -126,12 +94,12 @@ const DrawerDashboard = () => {
               <Ionicons
                 name={(activeItem === item.name ? item.activeIcon : item.icon) as any}
                 size={iconSize}
-                color={activeItem === item.name ? "#2563EB" : "#828282"}
+                color={activeItem === item.name ? colors.primary : colors.grayDark}
               />
               <Text
                 style={[
                   menuStyles.drawerText,
-                  { color: activeItem === item.name ? "#2563EB" : "#333" },
+                  { color: activeItem === item.name ? colors.primary : "#333" },
                 ]}
               >
                 {item.name}
@@ -141,10 +109,14 @@ const DrawerDashboard = () => {
 
           <View style={menuStyles.divider} />
 
-          {/* CERRAR SESIÓN */}
+          
           <TouchableOpacity
             style={menuStyles.drawerItem}
-            onPress={handleLogout}
+            onPress={async () => {
+              setLoading(true);
+              await handleLogout(navigation); 
+              setLoading(false);
+            }}
             disabled={loading}
           >
             {loading ? (

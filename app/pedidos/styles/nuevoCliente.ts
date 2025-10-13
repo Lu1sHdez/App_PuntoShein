@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: spacing.sm,
-    marginHorizontal: spacing.xs, // espacio entre botones
+    marginHorizontal: spacing.xs, 
   },
   
   actionButtonText: {
